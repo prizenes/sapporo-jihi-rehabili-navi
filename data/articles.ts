@@ -4,6 +4,7 @@ import { SAPPORO_HOME_EXERCISE } from "@/data/sapporo-home-exercise";
 import { SAPPORO_ACCESSIBLE_EXERCISE } from "@/data/sapporo-accessible-exercise";
 import { SAPPORO_MEDICAL_FITNESS_GUIDE } from "@/data/sapporo-medical-fitness-guide";
 import { SAPPORO_HEALTH_CENTER_GUIDE } from "@/data/sapporo-health-center-guide";
+import { SAPPORO_EXERCISE_RECORD_GUIDE } from "@/data/sapporo-exercise-record-guide";
 
 export interface ArticleSection {
   id: string;
@@ -30,6 +31,7 @@ export interface GuideArticle {
 }
 
 export const ARTICLES: GuideArticle[] = [
+  SAPPORO_EXERCISE_RECORD_GUIDE,
   SAPPORO_HEALTH_CENTER_GUIDE,
   SAPPORO_MEDICAL_FITNESS_GUIDE,
   SAPPORO_ACCESSIBLE_EXERCISE,

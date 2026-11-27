@@ -1,5 +1,18 @@
 export const NEWS = [
   {
+    slug: "exercise-record-guide-published",
+    title: "運動を続ける記録のつけ方と、市の手帳・健康アプリの紹介記事を公開しました",
+    date: "2026-11-27",
+    category: "読みもの",
+    description: "札幌市の公式ツールと、本人・家族が次の相談に使える短い記録例をまとめました。",
+    paragraphs: [
+      "運動を始めた後の記録を、本人の希望や次回の相談に役立てる記事を公開しました。札幌市のいきいきスマイルシニア手帳と札幌健康アプリの公式案内を確認し、対象条件や機能への入口を紹介しています。",
+      "歩数だけで判断せず、実際の活動、外出を見合わせた事情、聞きたいことを残す編集部独自の記録表を掲載しました。個別の運動量を指定するものではなく、施設データは変更していません。",
+    ],
+    link: "/blog/sapporo-exercise-record-notebook-app",
+    linkLabel: "運動の記録と相談への活かし方を読む",
+  },
+  {
     slug: "home-exercise-provider-search-guide-updated",
     title: "訪問型運動支援の記事に、事業所一覧の探し方と見積もり表を加筆しました",
     date: "2026-11-24",
