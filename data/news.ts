@@ -1,5 +1,18 @@
 export const NEWS = [
   {
+    slug: "cost-guide-web-application-comparison-updated",
+    title: "料金比較の記事に、Web申込み前の確認と家族用の比較表を加筆しました",
+    date: "2026-12-04",
+    category: "記事更新",
+    description: "体験予約と継続契約の区別、申込画面の保存、条件をそろえて比べる記入用の項目を追加しました。",
+    paragraphs: [
+      "国民生活センターと札幌市の公式案内を確認し、既存の料金記事を充実させました。Web申込みを確定する前の確認、受付内容との照合、本人と家族が候補を比較するための表を追加しています。",
+      "比較表に架空の料金は入れず、取消しや返金の可否を判定する案内にもしていません。記事URLと公開日は維持し、施設データ・料金・掲載ステータスは変更していません。",
+    ],
+    link: "/blog/private-rehab-cost-checklist",
+    linkLabel: "料金・Web申込みと比較表のガイドを読む",
+  },
+  {
     slug: "winter-weather-and-snow-information-guide-updated",
     title: "冬のアクセス記事を今冬の除雪案内に合わせ、気象情報の確認表を追加しました",
     date: "2026-12-01",
