@@ -2,13 +2,13 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const ts = require("typescript");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
-const base = (process.argv[2] || "http://localhost:3027").replace(/\/$/, "");
+const base = (process.argv[2] || "http://localhost:3048").replace(/\/$/, "");
 const origin = "https://sapporo-jihi-rehabili-navi.vercel.app";
 const m = { exports: {} };
 new Function("module", "exports", ts.transpile(fs.readFileSync("data/sapporo-medical-fitness-guide.ts", "utf8"), { module: ts.ModuleKind.CommonJS }))(m, m.exports);
 const article = m.exports.SAPPORO_MEDICAL_FITNESS_GUIDE;
 const articlePath = `/blog/${article.slug}`;
-const newsPath = "/news/medical-fitness-guide-published";
+const newsPath = "/news/medical-fitness-official-list-and-hours-updated";
 
 async function main() {
   const browser = await chromium.launch({ channel: "msedge", headless: true });
@@ -32,9 +32,14 @@ async function main() {
       assert((await page.title()).includes(article.title));
       assert.equal(await page.locator('meta[name="description"]').getAttribute("content"), article.description);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), origin + articlePath);
-      assert.equal(await page.locator('article header time[datetime="2026-10-27"]').count(), 2);
+      assert.equal(await page.locator('article header time[datetime="2026-10-27"]').count(), 1);
+      assert.equal(await page.locator('article header time[datetime="2026-12-08"]').count(), 1);
       assert.equal(await page.locator("article > section[id]").count(), article.sections.length);
-      assert.equal(await page.locator("article table tbody tr").count(), 6);
+      assert.equal(await page.locator("article table tbody tr").count(), 9);
+      assert.equal(await page.locator("#official-list li").count(), 4);
+      assert.equal(await page.locator("#support-hours table tbody tr").count(), 3);
+      assert((await page.locator("#recognition").innerText()).includes("2026年11月24日"));
+      assert((await page.locator("#support-hours").innerText()).includes("理学療法士が常駐し毎回直接担当するという意味に置き換えない"));
       assert.equal(await page.locator("article dl dt").count(), article.questions.length);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       assert(await page.locator("main > article img").evaluateAll(images => images.length > 0 && images.every(image => image.complete && image.naturalWidth > 0)));
@@ -46,7 +51,8 @@ async function main() {
       for (const section of article.sections) assert.equal(await page.locator(`article [id="${section.id}"]`).count(), 1);
       for (const reference of article.references) assert.equal(await page.locator(`article a[href="${reference.url}"]`).count(), 1);
       await page.screenshot({ path: `.next/qa-medical-fitness/article-${width}.png` });
-      await page.locator("article table").screenshot({ path: `.next/qa-medical-fitness/table-${width}.png` });
+      await page.locator("#comparison table").screenshot({ path: `.next/qa-medical-fitness/table-${width}.png` });
+      await page.locator("#support-hours").screenshot({ path: `.next/qa-medical-fitness/hours-${width}.png` });
     }
     for (const path of await page.locator('main a[href^="/"]').evaluateAll(links => [...new Set(links.map(link => new URL(link.href).pathname))])) assert.equal((await context.request.get(base + path)).status(), 200, path);
     await page.getByRole("link", { name: "掲載施設を探す", exact: true }).click();
