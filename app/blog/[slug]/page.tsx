@@ -39,10 +39,11 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ArticlePage({ params }: Props) {
   const article = findArticle(params.slug);
   if (!article) notFound();
-  const related = ARTICLES.filter((item) => item.slug !== article.slug).slice(
-    0,
-    2,
-  );
+  const related = article.relatedSlugs
+    ? article.relatedSlugs.flatMap((slug) =>
+        ARTICLES.filter((item) => item.slug === slug && item.slug !== article.slug),
+      ).slice(0, 2)
+    : ARTICLES.filter((item) => item.slug !== article.slug).slice(0, 2);
   return (
     <ContentLayout>
       <Breadcrumbs

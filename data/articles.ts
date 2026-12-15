@@ -5,6 +5,7 @@ import { SAPPORO_ACCESSIBLE_EXERCISE } from "@/data/sapporo-accessible-exercise"
 import { SAPPORO_MEDICAL_FITNESS_GUIDE } from "@/data/sapporo-medical-fitness-guide";
 import { SAPPORO_HEALTH_CENTER_GUIDE } from "@/data/sapporo-health-center-guide";
 import { SAPPORO_EXERCISE_RECORD_GUIDE } from "@/data/sapporo-exercise-record-guide";
+import { SAPPORO_PARA_SPORTS_GUIDE } from "@/data/sapporo-para-sports-guide";
 
 export interface ArticleSection {
   id: string;
@@ -28,9 +29,11 @@ export interface GuideArticle {
   sections: ArticleSection[];
   questions: { question: string; answer: string }[];
   references: { title: string; url: string }[];
+  relatedSlugs?: string[];
 }
 
 export const ARTICLES: GuideArticle[] = [
+  SAPPORO_PARA_SPORTS_GUIDE,
   SAPPORO_EXERCISE_RECORD_GUIDE,
   SAPPORO_HEALTH_CENTER_GUIDE,
   SAPPORO_MEDICAL_FITNESS_GUIDE,
