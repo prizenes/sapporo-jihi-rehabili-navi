@@ -1,5 +1,18 @@
 export const NEWS = [
   {
+    slug: "first-session-communication-guide-published",
+    title: "初回の体調共有と、運動を止めたいときの伝え方の記事を公開しました",
+    date: "2026-12-18",
+    category: "読みもの",
+    description: "初回の相談メモ、運動中の合図、中断後・終了後の連絡、家族の付き添いで確かめたいことを整理しました。",
+    paragraphs: [
+      "消費者庁の注意喚起、専門職団体が2026年12月10日付で公表した提言などを確認し、初回利用前に話しておきたいことをまとめました。公表日と記事の確認日を区別しています。",
+      "事故予防を利用者だけの責任にせず、施設の対応や説明を確かめる質問例を掲載しています。個別の運動量や診断、施設の安全性の認証を行う記事ではありません。既存の施設・記事URLと施設データは変更していません。",
+    ],
+    link: "/blog/exercise-first-session-safety",
+    linkLabel: "初回の体調共有と中断・相談の準備を読む",
+  },
+  {
     slug: "para-sports-exercise-guide-published",
     title: "障がいのある方の運動の場と、札幌の相談先を探す記事を公開しました",
     date: "2026-12-15",
